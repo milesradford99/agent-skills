@@ -106,6 +106,17 @@
       "skills": ["./skills/more-ambitious"]
     },
     {
+      "name": "logic-audit",
+      "source": "./",
+      "strict": false,
+      "description": "Audits whether an article, argument, research report or plan holds up logically, with a framework distilled from Copi's Introduction to Logic: reconstructs the argument, checks deductive validity and inductive strength, names informal and formal fallacies with quotes, counterexamples and fixes, and grades severity. Includes a truth-table and syllogism checker.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "research",
+      "tags": ["logic", "fallacies", "critical-thinking", "argument", "review"],
+      "skills": ["./skills/logic-audit"]
+    },
+    {
       "name": "livermore-trading-rules",
       "source": "./",
       "strict": false,
