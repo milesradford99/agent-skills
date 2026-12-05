@@ -43,6 +43,14 @@ Google 官方通知：2026-01-13 起停止新 key 注册，2026-06-30 起第三�
 
 ## 中文表情包检索
 
+### ChineseBQB 开源表情包库（无需 key，排在中文检索第一位）
+
+- 索引（实测 2026-12-05）：`https://zhaoolee.com/ChineseBQB/catalog/search.json`，约 3.3 MB，5887 条；分类目录 `catalog/index.json`。项目 README 说每次发布自动更新。
+- 每条：`label`（文件名，通常是“系列编号-图上文字”，如 `罗翔00041-就这`）、`categoryTitle`、`folder`、`src`（相对 `https://zhaoolee.com/ChineseBQB/`）、`thumb`、`width`、`height`、`animated`、`bytes`。
+- 好处：有文字标签可以按字面精确挑，有尺寸可以不下载先筛，没有频次限制。短板：多为 240 px 聊天尺寸，新梗少（例如“我真的会谢”“失业”“熊猫头”本次都搜不到）。
+- 脚本把索引缓存一天；`CHINESEBQB_INDEX` 可指向本地的 `search.json` 副本，离线也能搜。整库按分类打包在 GitHub Releases（`bqb-downloads`）。
+- 仓库没有 LICENSE 文件，图片是网友收集的，权属同样不清。
+
 ### 接口盒子 apihz.cn
 
 - 搜狗版（APIID 208，文档更新于 2026-08-30）：`https://cn.apihz.cn/api/img/apihzbqbsougou.php?id=…&key=…&words=…&page=1`，GET/POST，可选 `dkey`（账号开了动态密钥才要）。备用线路 `vip.apihz.cn`。
@@ -50,6 +58,7 @@ Google 官方通知：2026-01-13 起停止新 key 注册，2026-06-30 起第三�
 - 百度版：`/api/img/apihzbqbbaidu.php`，参数同上，返回多了 `maxpage`、`count`。实测可用，直链在 `img0.baidu.com`。
 - 资源库版（ID 207）：`/api/img/apihzbqb.php?…&type=2&words=…&limit=≤20` 搜索，`type=1` 随机。不带 `type` 会报“type参数不正确”（实测）。直链在 `res.apihz.cn`。
 - 配额（文档）：免费；注册用户每分钟 10 次、每日不限；钻石会员每分钟 8000+ 次。公共 ID/KEY `88888888` 与所有人共享频次，只能测试。
+- 限流（用户试用 2026-12-05）：公共 ID 共享上限约 329 次/分钟，高峰时实际请求超过它，约三分之一的检索返回“调用频次过快”，隔 20 秒重试 3 次仍失败；三条线路（搜狗、百度、资源库）共用同一 ID 的额度，一条被限流其余也一样。脚本因此在限流后跳过其余接口盒子线路。
 - 条款（文档）：“仅限个人开发，测试等场景，商用后果自负”，禁止用于违法用途。
 
 ### ALAPI 斗图（API ID 69，需 token）
