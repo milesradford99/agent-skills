@@ -1,6 +1,6 @@
 # agent-skills
 
-Skills for building open-source software, making videos, writing Douyin finance scripts, reading China's A-share rescue cycle, and pushing an agent past its average first attempt with an AI coding agent. They stay useful as models get stronger because they encode judgment, safety lines and proportion, not tips the model already knows.
+Skills for building open-source software, making videos, writing Douyin finance scripts, reading China's A-share rescue cycle, pushing an agent past its average first attempt, and checking whether a piece of writing reasons soundly, with an AI coding agent. They stay useful as models get stronger because they encode judgment, safety lines and proportion, not tips the model already knows.
 
 | Skill | What it does | Use it when |
 |---|---|---|
@@ -13,6 +13,7 @@ Skills for building open-source software, making videos, writing Douyin finance 
 | [`miao-yanliang-macro-lens`](skills/miao-yanliang-macro-lens/SKILL.md) | Analyzes monetary policy, the dollar, gold, the renminbi, China's low inflation and AI-and-inflation questions with a framework drawn from Miao Yanliang's public books, reports and interviews (unofficial, not him). It works through reality, mechanism, judgment, gives every call a horizon, conditions and a failure signal, keeps dated opinion snapshots apart from the framework, and ends with the strongest counter-argument. It gives no trade advice. | Asking about de-dollarization, RMB internationalization, China's deflation, whether AI is a bubble, or how a chief-economist-style macro view would read an asset |
 | [`webnovel-workflow`](skills/webnovel-workflow/SKILL.md) | Takes an author from an idea to a finished long-form Chinese web novel, one chapter at a time. A project archive on disk holds the book's state; each new conversation starts with a read-only check and a per-chapter context pack pulled from the archive by name, plus a handover note of what the author said last time. It stops only for decisions about direction and brings at most three of them at a time with a recommended default. A reader with no access to the outline checks each chapter, a small tool does the filing and word counts, and the author's own edits are diffed to learn their taste. Adapted from [阿序AI 长篇小说工作流](https://github.com/asass-11/axu-novel) (4.0, updated to 5.0); CC BY-NC 4.0, not MIT. | Starting a novel from nothing, writing the next chapter, planning the next batch of chapter outlines, closing a volume, or fixing a passage that reads wrong |
 | [`more-ambitious`](skills/more-ambitious/SKILL.md) | Pushes a task past the average first attempt, after Felix Rieseberg's tutorial. It lays out an ambition ladder (the task, the outcome it serves, a system that makes it unnecessary), runs a depth pass (raw material, expert instruments, an unreasonable target) and a range pass (methods from other fields), asks you at most 3 questions only you can answer and lists the access that would unlock more. It then builds with measured targets and an outside judge, never grading itself. A bilingual prompt kit is included. | Saying "be more ambitious", "think bigger", "更激进" or "别保守", or when an agent keeps settling for the obvious version of a task you care about |
+| [`logic-audit`](skills/logic-audit/SKILL.md) | Audits whether a piece of writing reasons soundly, with a framework distilled from Copi, Cohen and Rodych's *Introduction to Logic* (15th ed.), rewritten in its own words. It reconstructs the argument charitably, checks deductive validity (with a truth-table and syllogism checker) or inductive strength (generalization, analogy, causal and probabilistic reasoning), sweeps the 18 informal fallacies plus common report-specific traps, and checks definitions and ambiguity. Each finding quotes the text, explains why the premises fall short, gives a counterexample or rival explanation and a fix, and is graded by severity. It judges the reasoning, not the conclusion. | Asking to check the logic of an article, report or argument, find fallacies or gaps, or "这个推理对不对" |
 
 ## Plugins
 
@@ -46,6 +47,7 @@ Not everything here is a skill. A plugin can also carry hooks, which run on thei
 /plugin install miao-yanliang-macro-lens@milesradford-skills
 /plugin install webnovel-workflow@milesradford-skills
 /plugin install more-ambitious@milesradford-skills
+/plugin install logic-audit@milesradford-skills
 /plugin install quota-handoff@milesradford-skills
 ```
 
@@ -57,7 +59,7 @@ Copy the skill folder into your agent's skills directory. For Claude Code that's
 
 ```sh
 git clone https://github.com/milesradford99/agent-skills
-cp -r agent-skills/skills/oss-mentor agent-skills/skills/oss-design agent-skills/skills/video-director agent-skills/skills/rescue-a-stock agent-skills/skills/narrative-dcf-valuation agent-skills/skills/douyin-finance-koubo agent-skills/skills/miao-yanliang-macro-lens agent-skills/skills/webnovel-workflow ~/.claude/skills/
+cp -r agent-skills/skills/oss-mentor agent-skills/skills/oss-design agent-skills/skills/video-director agent-skills/skills/rescue-a-stock agent-skills/skills/narrative-dcf-valuation agent-skills/skills/douyin-finance-koubo agent-skills/skills/miao-yanliang-macro-lens agent-skills/skills/webnovel-workflow agent-skills/skills/more-ambitious agent-skills/skills/logic-audit ~/.claude/skills/
 ```
 
 ### Claude app
