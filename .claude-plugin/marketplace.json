@@ -117,6 +117,17 @@
       "skills": ["./skills/logic-audit"]
     },
     {
+      "name": "livermore-trading-rules",
+      "source": "./",
+      "strict": false,
+      "description": "用利弗莫尔《股票大作手操盘术》的核心准则做交易决策：现查行情，判断趋势状态和关键点，给出买、等、持有或离场的明确判断，并写明每个判断依据的原则。不构成投资建议。",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "research",
+      "tags": ["trading", "livermore", "a-shares", "risk-management", "chinese"],
+      "skills": ["./skills/livermore-trading-rules"]
+    },
+    {
       "name": "quota-handoff",
       "source": "./plugins/quota-handoff",
       "description": "Tells Claude Code to stop, write a handoff document, commit and push once per session when the 5-hour or weekly subscription quota left drops below 10%, so work isn't cut off halfway. Sets itself up at the first session start.",
