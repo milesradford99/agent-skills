@@ -4,6 +4,7 @@ import io
 import json
 import os
 import sys
+import tempfile
 import unittest
 import urllib.error
 from contextlib import redirect_stdout
@@ -32,7 +33,9 @@ def fake_web(routes):
     return mock.patch.object(mf, "http_get", side_effect=_get), calls
 
 
-CLEAN_ENV = {k: "" for k in ("GIPHY_API_KEY", "KLIPY_API_KEY", "APIHZ_ID", "APIHZ_KEY", "ALAPI_TOKEN", "RSSHUB_BASE")}
+CLEAN_ENV = {k: "" for k in ("GIPHY_API_KEY", "KLIPY_API_KEY", "APIHZ_ID", "APIHZ_KEY", "ALAPI_TOKEN", "RSSHUB_BASE",
+                              "CHINESEBQB_INDEX")}
+CLEAN_ENV.update(APIHZ_RPM="0", MEME_RATE_WAITS="0,0")
 
 
 class MemegenTest(unittest.TestCase):
@@ -58,7 +61,7 @@ class ChainTest(unittest.TestCase):
 
     def test_chinese_falls_back_and_records_attempts(self):
         p, calls = fake_web({
-            "apihzbqbsougou": {"code": 400, "msg": "频次超限"},
+            "apihzbqbsougou": {"code": 400, "msg": "接口维护中"},
             "apihzbqbbaidu": {"code": 200, "res": ["https://img0.baidu.com/a.jpg", "https://img0.baidu.com/b.jpg"]},
         })
         with p:
@@ -66,10 +69,40 @@ class ChainTest(unittest.TestCase):
         self.assertEqual([r["source"] for r in res], ["apihz-baidu", "apihz-baidu"])
         self.assertIn("公共演示", res[0]["note"])
         states = {t["provider"]: t for t in tried}
+        self.assertIn("error", states["chinesebqb"])  # catalog unreachable offline
         self.assertIn("error", states["apihz-sougou"])
         self.assertIn("skipped", states["alapi"])
         self.assertNotIn("apihz-bqb", states)  # stopped once it had enough
-        self.assertIn("id=88888888", calls[0])
+        self.assertIn("id=88888888", calls[1])
+
+    def test_rate_limit_retries_then_succeeds(self):
+        answers = [{"code": 400, "msg": "调用频次过快"}, {"code": 200, "res": ["https://x/1.jpg"]}]
+        with mock.patch.object(mf, "get_json", side_effect=lambda *a, **k: answers.pop(0)) as gj:
+            res = mf.apihz("就这", 3)
+        self.assertEqual(res[0]["url"], "https://x/1.jpg")
+        self.assertEqual(gj.call_count, 2)
+        self.assertFalse(gj.call_args.kwargs["use_cache"])  # a retry must not reread the cached error
+
+    def test_shared_rate_limit_skips_other_apihz_lines(self):
+        p, _ = fake_web({"apihz.cn": {"code": 400, "msg": "调用频次过快，当前387"}})
+        with p:
+            res, tried = mf.run_chain(mf.search_steps("背刺", "zh", "gifs", 3), 3)
+        states = {t["provider"]: t for t in tried}
+        self.assertIn("rate_limited", states["apihz-sougou"])
+        self.assertIn("already rate limited", states["apihz-baidu"]["skipped"])
+        self.assertIn("already rate limited", states["apihz-bqb"]["skipped"])
+
+    def test_chinesebqb_matches_caption_and_size(self):
+        index = [
+            {"label": "柯南00048-就这么定了", "categoryTitle": "柯南", "src": "media/a.jpg", "width": 400, "height": 400},
+            {"label": "罗翔00041-就这", "categoryTitle": "罗翔", "src": "media/b.jpg", "width": 240, "height": 240},
+            {"label": "王冰冰00010-就这", "categoryTitle": "王冰冰", "src": "media/c.png", "width": 120, "height": 120},
+            {"label": "猫00001-真香", "categoryTitle": "猫", "src": "media/d.gif", "width": 300, "height": 300},
+        ]
+        with mock.patch.object(mf, "chinesebqb_index", return_value=index):
+            res = mf.chinesebqb("就这", 5, min_size=200)
+        self.assertEqual([r["title"] for r in res], ["罗翔00041-就这", "柯南00048-就这么定了"])
+        self.assertEqual(res[0]["url"], "https://zhaoolee.com/ChineseBQB/media/b.jpg")
 
     def test_own_apihz_key_has_no_demo_note(self):
         p, calls = fake_web({"apihzbqbsougou": {"code": 200, "res": ["https://x/1.jpg"]}})
@@ -143,6 +176,83 @@ class ChainTest(unittest.TestCase):
             res = mf.rsshub_titles("/weibo/search/hot", 5, "weibo")
         self.assertEqual([r["word"] for r in res], ["A", "B"])
         self.assertEqual(calls[0], "http://rss.local/weibo/search/hot")
+
+
+def png(w, h, color):
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (w, h), color).save(buf, "PNG")
+    return buf.getvalue()
+
+
+class ImageTest(unittest.TestCase):
+    def test_sniff_and_size_from_headers(self):
+        gif = b"GIF89a" + (320).to_bytes(2, "little") + (200).to_bytes(2, "little") + b"\0" * 10
+        webp_vp8x = b"RIFF\0\0\0\0WEBPVP8X" + b"\0" * 8 + (639).to_bytes(3, "little") + (479).to_bytes(3, "little")
+        jpg = (b"\xff\xd8\xff\xe0\x00\x04ab" + b"\xff\xc0\x00\x11\x08" + (300).to_bytes(2, "big")
+               + (500).to_bytes(2, "big") + b"\0" * 12)
+        self.assertEqual((mf.sniff(gif), mf.image_size(gif)), ("gif", (320, 200)))
+        self.assertEqual((mf.sniff(webp_vp8x), mf.image_size(webp_vp8x)), ("webp", (640, 480)))
+        self.assertEqual((mf.sniff(jpg), mf.image_size(jpg)), ("jpg", (500, 300)))
+        self.assertIsNone(mf.sniff(b"<html>"))
+
+    @unittest.skipUnless(mf.dhash_available(), "Pillow not installed")
+    def test_finalize_names_by_header_filters_size_and_dedupes(self):
+        from PIL import Image, ImageDraw
+
+        def drawing(size, pad):
+            im = Image.new("RGB", (size + 2 * pad, size + 2 * pad), "white")
+            d = ImageDraw.Draw(im)
+            d.ellipse([pad, pad, pad + size, pad + size // 2], fill="black")
+            d.rectangle([pad + size // 3, pad + size // 2, pad + size, pad + size], fill="gray")
+            buf = io.BytesIO()
+            im.save(buf, "PNG")
+            return buf.getvalue()
+
+        files = {
+            "https://a/big.jpg": drawing(600, 40),     # .jpg in the URL, PNG inside
+            "https://a/same-small": drawing(300, 0),   # same picture, no margin, smaller
+            "https://a/tiny.png": png(50, 50, "red"),  # under --min-size
+            "https://a/other.png": png(400, 400, "blue"),
+        }
+        results = [{"url": u, "source": "t"} for u in files]
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(mf, "http_get", side_effect=lambda url, **k: files[url]):
+            out = mf.finalize(results, 5, tmp, 100, True)
+            names = sorted(Path(r["file"]).name for r in out["results"])
+            self.assertEqual(names, ["01-t.png", "04-t.png"])
+            self.assertEqual(sorted(os.listdir(tmp)), names)
+        self.assertEqual(out["dropped"], {"download_failed": 0, "too_small": 1, "duplicate": 1})
+        self.assertEqual(out["results"][0]["width"], 680)
+
+    def test_fetch_retries_dropped_connections(self):
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        answers = [ConnectionResetError("reset"), Resp(b"ok")]
+
+        def urlopen(req, timeout):
+            a = answers.pop(0)
+            if isinstance(a, Exception):
+                raise a
+            return a
+        with mock.patch.object(mf.urllib.request, "urlopen", side_effect=urlopen), \
+                mock.patch.object(mf.time, "sleep") as sleep:
+            self.assertEqual(mf._fetch("https://a/x", None, 2), b"ok")
+        sleep.assert_called_once_with(1)
+
+    def test_download_failure_is_reported_not_fatal(self):
+        def boom(url, **k):
+            raise urllib.error.URLError("Connection reset by peer")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(mf, "http_get", side_effect=boom):
+            out = mf.finalize([{"url": "https://a/x.jpg", "source": "t"}], 3, tmp, 0, True)
+        self.assertEqual(out["results"], [])
+        self.assertEqual(out["dropped"]["download_failed"], 1)
+        self.assertIn("reset", out["download_errors"][0]["error"])
 
 
 class CliTest(unittest.TestCase):
