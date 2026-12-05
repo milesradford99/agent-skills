@@ -128,6 +128,17 @@
       "skills": ["./skills/livermore-trading-rules"]
     },
     {
+      "name": "meme-finder",
+      "source": "./",
+      "strict": false,
+      "description": "找表情包：中文斗图、国际 GIF 和贴纸、英文梗图模板，可先查热梗再配图或现做梗图。只走官方或半官方 API（GIPHY、KLIPY、接口盒子、ALAPI、Imgflip、memegen、B 站热搜、自建 RSSHub），按降级链尝试，写明署名和配额，发出前看图把关。",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "media",
+      "tags": ["memes", "gif", "stickers", "chinese", "api"],
+      "skills": ["./skills/meme-finder"]
+    },
+    {
       "name": "quota-handoff",
       "source": "./plugins/quota-handoff",
       "description": "Tells Claude Code to stop, write a handoff document, commit and push once per session when the 5-hour or weekly subscription quota left drops below 10%, so work isn't cut off halfway. Sets itself up at the first session start.",

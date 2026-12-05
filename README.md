@@ -15,6 +15,7 @@ Skills for building open-source software, making videos, writing Douyin finance 
 | [`more-ambitious`](skills/more-ambitious/SKILL.md) | Pushes a task past the average first attempt, after Felix Rieseberg's tutorial. It lays out an ambition ladder (the task, the outcome it serves, a system that makes it unnecessary), runs a depth pass (raw material, expert instruments, an unreasonable target) and a range pass (methods from other fields), asks you at most 3 questions only you can answer and lists the access that would unlock more. It then builds with measured targets and an outside judge, never grading itself. A bilingual prompt kit is included. | Saying "be more ambitious", "think bigger", "更激进" or "别保守", or when an agent keeps settling for the obvious version of a task you care about |
 | [`logic-audit`](skills/logic-audit/SKILL.md) | Audits whether a piece of writing reasons soundly, with a framework distilled from Copi, Cohen and Rodych's *Introduction to Logic* (15th ed.), rewritten in its own words. It reconstructs the argument charitably, checks deductive validity (with a truth-table and syllogism checker) or inductive strength (generalization, analogy, causal and probabilistic reasoning), sweeps the 18 informal fallacies plus common report-specific traps, and checks definitions and ambiguity. Each finding quotes the text, explains why the premises fall short, gives a counterexample or rival explanation and a fix, and is graded by severity. It judges the reasoning, not the conclusion. | Asking to check the logic of an article, report or argument, find fallacies or gaps, or "这个推理对不对" |
 | [`livermore-trading-rules`](skills/livermore-trading-rules/SKILL.md) | Applies the core rules of Jesse Livermore's *How to Trade in Stocks* (1940; Chinese edition 股票大作手操盘术) to a trade you are about to make. It looks up live prices, sets the trend state (uptrend, natural reaction, secondary rally and so on) and the two pivotal points with thresholds scaled to today's stocks, checks the sector leaders, and returns one action (buy, wait, hold, add, exit, stop out) with its trigger and invalidation price, each backed by the book's principle and chapter. It also covers pyramiding, stops and never averaging down, danger signals, taking profits out and an emotion check, with A-share adjustments for T+1 and price limits. In Chinese. Not investment advice. | Deciding whether to buy, add to, hold, cut or sell a stock, index or commodity, or asking about 利弗莫尔, 关键点 or 金字塔加仓 |
+| [`meme-finder`](skills/meme-finder/SKILL.md) | Finds the meme you want: Chinese 斗图 stickers, international GIFs and stickers, English meme templates, or a fresh meme made from a template. It can start from what is trending (Bilibili hot words, Weibo via self-hosted RSSHub) and then search images for the meme-like words. Only official or semi-official APIs (GIPHY, KLIPY, 接口盒子 Sogou stickers, ALAPI, Imgflip, memegen.link), tried in a fallback chain by a standard-library script; it never scrapes protected sites or uses the shut-down Tenor API. It looks at each image before sending, and lists the attribution and quota each source requires. In Chinese. | Asking for a 表情包, a reaction GIF, a sticker, "最近什么梗", or "make a meme of this" |
 
 ## Plugins
 
@@ -50,6 +51,7 @@ Not everything here is a skill. A plugin can also carry hooks, which run on thei
 /plugin install more-ambitious@milesradford-skills
 /plugin install logic-audit@milesradford-skills
 /plugin install livermore-trading-rules@milesradford-skills
+/plugin install meme-finder@milesradford-skills
 /plugin install quota-handoff@milesradford-skills
 ```
 
@@ -61,7 +63,7 @@ Copy the skill folder into your agent's skills directory. For Claude Code that's
 
 ```sh
 git clone https://github.com/milesradford99/agent-skills
-cp -r agent-skills/skills/oss-mentor agent-skills/skills/oss-design agent-skills/skills/video-director agent-skills/skills/rescue-a-stock agent-skills/skills/narrative-dcf-valuation agent-skills/skills/douyin-finance-koubo agent-skills/skills/miao-yanliang-macro-lens agent-skills/skills/webnovel-workflow agent-skills/skills/more-ambitious agent-skills/skills/livermore-trading-rules agent-skills/skills/logic-audit ~/.claude/skills/
+cp -r agent-skills/skills/oss-mentor agent-skills/skills/oss-design agent-skills/skills/video-director agent-skills/skills/rescue-a-stock agent-skills/skills/narrative-dcf-valuation agent-skills/skills/douyin-finance-koubo agent-skills/skills/miao-yanliang-macro-lens agent-skills/skills/webnovel-workflow agent-skills/skills/more-ambitious agent-skills/skills/livermore-trading-rules agent-skills/skills/meme-finder agent-skills/skills/logic-audit ~/.claude/skills/
 ```
 
 ### Claude app
