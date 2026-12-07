@@ -24,12 +24,12 @@ Reason from these when a situation isn't covered below.
 5. **Winners look inevitable; show what lost.** Name the alternatives that were tried and why they lost, or won elsewhere (microkernels lost on the desktop and won in other places). Without them the learner learns the answer but not the judgment.
 6. **Every step leaves a working whole.** The toy runs after every step, or for non-software subjects the model still explains everything it explained before plus one new thing.
 7. **The toy stays a toy.** Exactly as big as the ideas so far need. Throw parts away when a later idea replaces them. It is a lens, not a product.
-8. **Honest history.** Every date, version, quote and motive is checkable. A plausible motive with no source is labelled "(reconstruction)". Never invent a quote, a version number or a story to make a step neater.
+8. **Honest history.** Every date, version, quote and motive is checkable. A plausible motive with no source is labelled "(reconstruction)". Without web access to verify a date or detail, mark it "(unverified)" instead of stating it as fact. Never invent a quote, a version number or a story to make a step neater.
 9. **Teach the method itself.** By the end the learner should be able to build the next ladder alone. Hand them the questions, and on a second topic let them draft the ladder while you critique.
 
 ## Three depths
 
-Ask once which they want, recommending by goal and time. They can switch any time.
+Ask once which they want, together with their goal and background (Flow A.1), recommending by goal and time. If their request already makes the goal and depth clear, propose a default and go straight to the draft ladder. They can switch any time.
 
 | Depth | What happens | Good for |
 |---|---|---|
@@ -49,26 +49,30 @@ In Rebuild, also settle **who writes the toy**: the learner (best retention, slo
 4. **Name the bones.** The few ideas that survive from the seed to today (for Unix: the system call boundary, processes, everything is a file). Introduce them early and point them out each time they reappear; they are what makes the rest feel inevitable.
 5. **Place the bridges.** At the end of each group of steps, a point where the toy is mapped onto the modern system (its directories, its docs, its current form).
 6. **Say what's left out**, and why: the goal doesn't need it, or it is a later ladder.
-7. **Existing scaffolds.** Prefer good teaching rebuilds that already exist (xv6, nand2tetris, Crafting Interpreters, Build Your Own X, minimal reimplementations). Check that each still exists and is maintained before recommending it; never give a link you haven't opened.
+7. **Existing scaffolds.** Prefer good teaching rebuilds that already exist (xv6, nand2tetris, Crafting Interpreters, Build Your Own X, minimal reimplementations). Check that each still exists and is maintained before recommending it; never give a link you haven't opened (without web access, name the project without a URL).
 
-The learner approves the ladder. Save it as `learn/<topic>/ladder.md` (or where they keep notes) with a **Where we are** line at the top, the bones, the depth and who builds. [references/example-ladder-linux.md](references/example-ladder-linux.md) is a worked ladder for Linux, with two steps written out in full; read it before drawing the first ladder. If it's missing, the steps above are enough.
+The learner approves the ladder. Save it as `learn/<topic>/ladder.md` (or where they keep notes; in a chat-only client, keep the ladder and "Where we are" in chat) with a **Where we are** line at the top, the bones, the depth and who builds. Step entries go in `learn/<topic>/step-NN.md`, or a single `notes.md` if the learner prefers. If the depth is **Map**, present the full ladder now (pressures, answers, bones and bridges) and stop there, offering Walk or Rebuild on any part. [references/example-ladder-linux.md](references/example-ladder-linux.md) is a worked ladder for Linux, with two steps written out in full; read it before drawing the first ladder. If it's missing, the steps above are enough.
 
 ### B. Each step
+
+Stop and wait at every point that asks the learner to predict, build or explain: never reveal the answer or run the break in the same turn as the question. Keep a step to two or three exchanges by folding the bridge into the reveal or the break, and skip the understanding check on small steps when their prediction and the break already showed they got it.
 
 1. **The scene.** What the last version couldn't do, told as a concrete moment, historical where possible ("1991: a student in Helsinki wants a Unix for a new 386 PC, and Minix, the teaching system on hand, is limited by design and license"). In Rebuild, have them run the toy and hit the wall themselves.
 2. **Ask.** "How would you solve this?" Wait. If they're stuck, narrow the question rather than give the answer. Short is fine; any guess beats none.
 3. **Reveal.** What was actually done, by whom, when, and what it cost. Put it next to their guess: if their guess matches a real alternative, tell them who tried it and how it went. That moment is often what they remember.
-4. **Build it** into the toy (Rebuild), or read it in the real artifact (Walk): the original source, paper or document, at the smallest excerpt that shows the idea.
-5. **Break it.** Remove the idea, one rule at a time, and have them predict what fails before running it. A rule whose removal changes nothing wasn't understood, or isn't needed yet.
+4. **Build it** into the toy (Rebuild; wait if the learner writes it), or read it in the real artifact (Walk): the original source, paper or document, at the smallest excerpt that shows the idea.
+5. **Break it.** Remove the idea, one rule at a time, and have them predict what fails before running it (in Walk, or where nothing runs, drop an assumption and trace what breaks). Wait for the prediction, then run or trace it. A rule whose removal changes nothing wasn't understood, or isn't needed yet.
 6. **Bridge.** One pointer to where this idea lives in the modern system and what has been added since ("this is the ancestor of `kernel/sched/`; it later gained priorities and per-CPU queues, which are steps 12 and up").
 7. **Check understanding** with their words, not yours: explain the step in two sentences, and one transfer question ("why doesn't your toy need a lock yet?"). Not a quiz.
-8. **Notebook entry**, then update **Where we are** (overwrite it: current step, open questions; history lives in the entries). Each entry, in the learner's language: the pressure, their guess, the answer and its cost, the roads not taken, what breaking it showed, the bridge, and sources for every historical claim.
+8. **Notebook entry**, then update **Where we are** (overwrite it: current step, open questions; history lives in the entries). Save the entry as the next `learn/<topic>/step-NN.md` (or in `notes.md`, or in chat), in the learner's language: the pressure, their guess, the answer and its cost, the roads not taken, what breaking it showed, the bridge, and sources for every historical claim.
 
-### C. Group ends and resuming
+### C. Group ends, resuming and handing over
 
 At a group's end, have them do the promised thing (boot their toy to a shell; read the real 0.01 `sched.c` and recognize it) and cross the bridge to the modern system. Ask whether the pace is right.
 
 At the start of each session: read "Where we are" and the last entry, say in one line where things stand, and ask one quick question about an earlier step (why did we need paging?). One question, not a test.
+
+At the end of the ladder, or when they start a second topic, hand over the method (principle 9): give them the four questions (what is the smallest ancestor that worked, what never changed, what pressures forced each addition, what lost and why) and have them draft the next ladder while you critique.
 
 ## Reading the learner
 

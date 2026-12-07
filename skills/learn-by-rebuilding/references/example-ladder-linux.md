@@ -12,7 +12,7 @@ Dates and versions were checked in 2026-12 against kernel.org's historic release
 | Unix V6 (1975), read through xv6 | The ideas Linux copied, in a system small enough to read in a few weeks; xv6 is MIT's re-implementation of V6 in modern C for RISC-V, with a book | It isn't Linux; Linux's own story (portability, scale, networking, many CPUs, many people) is missing |
 | A toy written from scratch | Smallest possible, fits the learner exactly | No real artifact to check against |
 
-**Chosen:** two parts. Part 1 rebuilds the Unix ideas in a toy, checked against xv6 and V6 (the bones come from here). Part 2 is Linux's own story, starting at 0.01, read rather than rebuilt, because by then the learner recognizes its parts. The toy starts as a user-space simulation (a C program that "boots" and schedules fake processes) so step 0 isn't a week of toolchain setup; moving it to QEMU is offered as an option at the end of part 1.
+**Chosen:** two parts. Part 1 rebuilds the Unix ideas in a toy, checked against xv6 and V6 (the bones come from here). Part 2 is Linux's own story, starting at 0.01, read rather than rebuilt in full (with small toy experiments where a trade-off is best felt, as in steps 9 and 12), because by then the learner recognizes its parts. The toy starts as a user-space simulation (a C program that "boots" and schedules fake processes) so step 0 isn't a week of toolchain setup; moving it to QEMU is offered as an option at the end of part 1.
 
 ## Bones (fixed from the seed to today)
 
@@ -29,7 +29,7 @@ Dates and versions were checked in 2026-12 against kernel.org's historic release
 | 1 | Running another program means restarting the machine by hand | A resident monitor that loads a program, runs it, takes control back (batch systems, 1950s–60s) | Programs still trust each other completely | |
 | 2 | One buggy program overwrites the monitor and takes everything down | Two privilege modes and a single door between them: the system call | Every request now crosses the door, which costs time. Alternative: trust plus restart (what early batch systems did) | `arch/*/entry` code; the syscall table |
 | 3 | One long program makes every interactive user wait | A timer interrupt, saved and restored context, a scheduler: time-sharing (CTSS, early 1960s) | Context switches cost time; how long a slice should be has no right answer | `kernel/sched/` |
-| 4 | Processes still see and overwrite each other's memory | Address spaces through paging: each process gets its own view | Page tables cost memory and lookups; hardware support (MMU) becomes required | `mm/` |
+| 4 | Processes still see and overwrite each other's memory | Address spaces through paging: each process gets its own view (xv6 uses paging; the original V6 on the PDP-11 used segmentation and swapped whole processes) | Page tables cost memory and lookups; hardware support (MMU) becomes required | `mm/` |
 | 5 | Data vanishes when a program ends; disks are raw blocks | Files: named byte streams, directories, inodes; one interface for every device | Unix chose untyped byte streams over record-structured files (the mainframe way) | `fs/`, the VFS layer |
 | 6 | Programs can't be combined; every tool reinvents everything | `fork`/`exec`, a shell as an ordinary program, and pipes (added to Unix in 1973) | `fork` copies a whole process to then replace it; later fixed with copy-on-write | `kernel/fork.c`, `fs/exec.c`, `fs/pipe.c` |
 | **Group A end** | | Toy shell runs `ls \| wc`. Read the same ideas in xv6 | | Option: port the toy to QEMU |
