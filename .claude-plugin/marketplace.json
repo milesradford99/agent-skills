@@ -33,11 +33,22 @@
       "source": "./",
       "strict": false,
       "description": "Grows any project from the bottom up, one step at a time, at the pace of your attention: a ladder from a working seed, a card per step sized to what you can take in, and your attention spent only on decisions that are costly to reverse.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "category": "productivity",
       "tags": ["workflow", "incremental", "attention", "planning", "acceptance"],
       "skills": ["./skills/build-from-bottom-up"]
+    },
+    {
+      "name": "learn-by-rebuilding",
+      "source": "./",
+      "strict": false,
+      "description": "Learns any complex thing by rebuilding it from its earliest working ancestor: a ladder of real pressures, each answered by an idea you predict first, add to a toy, break on purpose and map onto the modern system.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "productivity",
+      "tags": ["learning", "history", "first-principles", "incremental", "education"],
+      "skills": ["./skills/learn-by-rebuilding"]
     },
     {
       "name": "video-director",
