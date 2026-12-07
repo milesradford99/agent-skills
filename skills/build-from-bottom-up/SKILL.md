@@ -117,9 +117,9 @@ The method is the same; the nouns change.
 | Long-form writing | One scene, beat or chapter | Read it | The outline gap it closes; a cold reader's notes | Voice, POV, tense, the core promise |
 | Video | One segment or one layer (cut, sound, type) | Watch the clip | Before/after frames or timecodes | Aspect ratio, frame rate, style direction |
 | Design system | One component or token set | The rendered page | Side by side with the previous state | Token names, grid, type scale |
-| Research or learning | One question answered | The result or demo | The claim and its source | The question's scope, the evaluation method |
+| Research | One question answered | The result or demo | The claim and its source | The question's scope, the evaluation method |
 
-When another skill owns the craft (video-director for video, webnovel-workflow for novels, oss-design for design depth), use it for the work inside a step; this skill owns the stepping, the cards, the logs and the ladder.
+When the goal is to understand something rather than to make it (learning Linux, a field, a technology), use learn-by-rebuilding: it climbs from the thing's earliest working ancestor with the learner predicting each step. When another skill owns the craft (video-director for video, webnovel-workflow for novels, oss-design for design depth), use it for the work inside a step; this skill owns the stepping, the cards, the logs and the ladder.
 
 ## Relation to oss-mentor
 
