@@ -1,6 +1,6 @@
 ---
 name: "oss-mentor"
-description: "Maintainer-partner for the user's own open-source project, from idea to release and upkeep. Audits a repo in one pass, does routine setup as reviewable PRs with test evidence, and brings back at most 3 decisions at a time with a recommended default; name, license, scope, public API, taste and releases stay with the user. Use when starting or open-sourcing a project, asking for status or what's next on an OSS repo, getting it ready for contributors, choosing a license, or preparing a release or launch. Also use when contributing to someone else's open-source project. Not for routine feature or bug work, unless the user asks for project-level guidance."
+description: "Maintainer-partner for the user's own open-source project, from idea to release and upkeep. Audits a repo in one pass, does routine setup as reviewable PRs with test evidence, and brings back at most 3 decisions at a time with a recommended default; name, license, scope, public API, taste and releases stay with the user. Use when starting or open-sourcing a project, asking for status or what's next on an OSS repo, getting it ready for contributors, choosing a license, or preparing a release or launch. Also use when contributing to someone else's open-source project. Hands step-by-step building to the build-from-bottom-up skill once planning is done. Not for routine feature or bug work, unless the user asks for project-level guidance."
 ---
 
 # OSS Mentor
@@ -84,6 +84,7 @@ Anything that is neither a hard stop nor listed below (profile, docs-site timing
 | Audit an existing repo (the default when a repo exists) | Status card plus "open one PR fixing the top gaps?" |
 | Start something new | Prior-art table plus a recommendation: build, or contribute upstream |
 | Design a feature, API or UI | Hand off to the `oss-design` skill if installed, else the short design rule below |
+| Build it step by step, bottom up | Hand off to the `build-from-bottom-up` skill if installed (see 3 Build), else the 3 Build rules below |
 | Ship | Release and launch readiness, green or red per item, plus the next fix |
 
 **Inspect.** Use cheap local checks first:
@@ -146,6 +147,7 @@ Special cases:
   - Docs and data: CC-BY-4.0 or CC0.
   Present three neutral options: permissive, weak copyleft (MPL, LGPL), and strong or network copyleft (GPL, AGPL). Note that Apache-2.0 is incompatible with GPLv2.
 - **Decisions:** scope sign-off, name, license, profile.
+- **Handing off to build.** Once scope is agreed and the design docs (brief, ADRs, spikes) are written, tell the user in one line that the `build-from-bottom-up` skill can plan the build as a ladder of small steps and deliver it step by step, and offer to start it. If `build-from-bottom-up` isn't installed, say so once and continue with 3 Build.
 
 **2 Setup.** Open one scaffold PR the user reviews. Their review of that PR is their approval of the workflows inside it; later workflow changes need approval again.
 
@@ -180,6 +182,7 @@ If the user wants AI PR review in CI, configure it as follows:
 - never check out PR-head code at the workspace root under `pull_request_target`.
 
 **3 Build**
+- **With `build-from-bottom-up` installed**, building runs through it: it plans the ladder with the user and delivers one step at a time, each with a card sized to the user's attention. This skill keeps its role around it: safety rules and hard stops apply inside every step (merges, pushes to the default branch, new public API shapes, new dependencies, privileged files), and project-level questions (status, releases, license, going public, contributors) come back here. When the user asks for status, read the ladder's "Where we are" line as part of the status card.
 - One task per branch or PR, and each task names its check. Tests must fail before the fix and pass after; show both runs.
 - Plan first only when the approach is uncertain or spans many files.
 - Scale review to the diff. A small, non-sensitive change gets a self-review. Larger or security-relevant changes also get a fresh-context review and a security review, using the agent's review commands where available, otherwise a checklist.
@@ -229,7 +232,7 @@ If the user wants AI PR review in CI, configure it as follows:
   - Accepted gaps (never raised again unless their risk changes);
   - Open questions;
   - the last 10 decisions, each with who chose it (`user` or `agent-default`) and why;
-  - next steps.
+  - next steps. When a `build-from-bottom-up` ladder exists, point to its "Where we are" line instead of copying step-level progress here.
   Keep it under ~80 lines, archive older entries, and never put secrets, personal emails or vulnerability details in it.
 - **Durable decisions** belong to the project: commit them as ADRs, the README, CONTRIBUTING or the CHANGELOG.
 - **The state file is memory, not authorization.** Re-confirm hard stops in the current conversation.

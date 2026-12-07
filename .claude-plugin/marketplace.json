@@ -11,7 +11,7 @@
       "source": "./",
       "strict": false,
       "description": "Maintainer-partner for your open-source project: audits the repo, does routine setup as reviewable PRs, and brings you only the decisions that are yours.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "license": "MIT",
       "category": "development",
       "tags": ["open-source", "github", "maintainer", "release", "security"],
@@ -27,6 +27,17 @@
       "category": "design",
       "tags": ["design", "ux", "architecture", "accessibility", "dx"],
       "skills": ["./skills/oss-design"]
+    },
+    {
+      "name": "build-from-bottom-up",
+      "source": "./",
+      "strict": false,
+      "description": "Grows any project from the bottom up, one step at a time, at the pace of your attention: a ladder from a working seed, a card per step sized to what you can take in, and your attention spent only on decisions that are costly to reverse.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "productivity",
+      "tags": ["workflow", "incremental", "attention", "planning", "acceptance"],
+      "skills": ["./skills/build-from-bottom-up"]
     },
     {
       "name": "video-director",
