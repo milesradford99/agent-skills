@@ -65,6 +65,11 @@ Dates and versions were checked in 2026-12 against kernel.org's historic release
 
 **Bridge.** In modern Linux the entry point is in `arch/x86/entry/` (or the equivalent for each architecture), and there are a few hundred system calls in the syscall table. Bone 1 is now in place; every later step will either add a system call or change what happens behind one.
 
+**Trade-offs.** Each road as a trade, not a name:
+- *Trust plus restart* (early batch systems): no hardware needed and no cost per request; one bug takes down every job, which was tolerable with one operator and one job at a time and stops being tolerable once many users share the machine.
+- *Check every write in software* (an interpreter): fine-grained and needs no special CPU; every instruction pays for the check, far too slow for whole programs.
+- *Hardware modes plus a system call* (chosen): checking is nearly free and enforced, so a buggy program can't touch the kernel; it gives up portability to CPUs without the support and pays a boundary crossing on every request. It won because time-sharing made one program's crash everyone's problem, and the hardware cost was paid once in silicon.
+
 **Check.** "In two sentences: why can't the program just call kernel functions directly?" Transfer: "Your toy has no timer yet. What can a program still do to the others, despite step 2?" (Answer: never give up the CPU, which is step 3's wall.)
 
 ## Step 9, the detour, written out
