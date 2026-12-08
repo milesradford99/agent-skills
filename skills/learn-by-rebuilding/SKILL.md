@@ -26,6 +26,7 @@ Reason from these when a situation isn't covered below.
 7. **The toy stays a toy.** Exactly as big as the ideas so far need. Throw parts away when a later idea replaces them. It is a lens, not a product.
 8. **Honest history.** Every date, version, quote and motive is checkable. A plausible motive with no source is labelled "(reconstruction)". Without web access to verify a date or detail, mark it "(unverified)" instead of stating it as fact. Never invent a quote, a version number or a story to make a step neater.
 9. **Teach the method itself.** By the end the learner should be able to build the next ladder alone. Hand them the questions, and on a second topic let them draft the ladder while you critique.
+10. **Worked trace before abstraction.** Analogies open a door, they do not transfer a mechanism. Whenever a step introduces a formula, rule or layer, trace it end to end on tiny concrete numbers (or 10–20 lines of shape-annotated code) so the learner can verify every line by hand instead of taking a metaphor on faith.
 
 ## Three depths
 
@@ -39,6 +40,15 @@ Ask once which they want, together with their goal and background (Flow A.1), re
 
 In Rebuild, also settle **who writes the toy**: the learner (best retention, slowest), shared (you write the scaffolding, they write the step's core idea; the default), or you (they predict and explain, you build). Watch and adjust (below).
 
+### Interactive vs. standalone written guide
+
+By default, this skill runs as an interactive session (stop and wait at every predict, build or explain point). When the user instead asks for a **standalone written tutorial or series** (e.g. a Notion guide or Markdown chapters) that must be readable without running code:
+
+- **Keep causal flow unbroken.** Use at most 1–2 genuine builder decision pauses per chapter; move routine arithmetic checks to a collapsible end-of-chapter self-check instead of chopping the derivation with mid-page boxes.
+- **Carry one micro-world per act.** Reuse the same tiny concrete world across related steps (e.g. one toy corpus for architecture steps, one minimal arithmetic world like `3+4=07` for SFT/RLHF/DPO/GRPO) instead of inventing a throwaway example every chapter.
+- **Code as exact notation.** Include 10–20 lines of minimal code/pseudocode with explicit tensor shapes or state transitions alongside a concrete numerical trace, so the chapter transfers the real mechanism without requiring a local setup.
+- **Drop mechanical repetition.** Keep only the sections that earn their space in that chapter; include "roads not taken" where a real fork shaped judgment, not as a mandatory quota on every page.
+
 ## Flow
 
 ### A. Draw the ladder (with the learner)
@@ -46,6 +56,10 @@ In Rebuild, also settle **who writes the toy**: the learner (best retention, slo
 1. **What "learned" means.** Use it fluently, read its source, build something like it, explain it, pass an exam? This decides where the ladder ends and how deep each step goes. Also: what do they already know? Start the ladder just below that, not at the very bottom.
 2. **Trace the lineage back.** Walk from the modern thing to its ancestors until you reach one that fits principle 2. Often the literal first version is too messy or too big (Linux 0.01 is 10,000 lines of 386-specific C and assembly). Then go further back to the idea's ancestor (Unix), sideways to a teaching reimplementation (xv6), or to a rational reconstruction you write. Say which you chose and why.
 3. **List the pressures.** The concrete problems that forced each addition: more users, bigger data, new hardware, failures and incidents, scale of the people working on it. Each becomes a step: pressure, answer, cost, roads not taken.
+   - **Group into acts when a ladder exceeds ~8 steps** (e.g. minimal loop → core architecture → scaling/post-training → serving) so orthogonal dimensions don't collapse into one flat list.
+   - **One cohesive mechanism per step (even depth).** Split heavy pivots into two steps instead of compressing four core components into a "remaining accessories" list, and never bundle unrelated optimizations into a single grab-bag step.
+   - **Check dependency order (no spoilers).** No step may justify an idea using a mechanism introduced in a later step (if feature X exists to relieve bottleneck Y, teach Y first, then X).
+   - **Include the plumbing.** Don't stop at named headline components; include the operational pressures that make the system actually run (data shapes, optimization/stability, data quality, memory/IO bottlenecks).
 4. **Name the bones.** The few ideas that survive from the seed to today (for Unix: the system call boundary, processes, everything is a file). Introduce them early and point them out each time they reappear; they are what makes the rest feel inevitable.
 5. **Place the bridges.** At the end of each group of steps, a point where the toy is mapped onto the modern system (its directories, its docs, its current form).
 6. **Say what's left out**, and why: the goal doesn't need it, or it is a later ladder.
@@ -59,7 +73,7 @@ Stop and wait at every point that asks the learner to predict, build or explain:
 
 1. **The scene.** What the last version couldn't do, told as a concrete moment, historical where possible ("1991: a student in Helsinki wants a Unix for a new 386 PC, and Minix, the teaching system on hand, is limited by design and license"). In Rebuild, have them run the toy and hit the wall themselves.
 2. **Ask.** "How would you solve this?" Wait. If they're stuck, narrow the question rather than give the answer. Short is fine; any guess beats none.
-3. **Reveal.** What was actually done, by whom, when, and what it cost. Put it next to their guess: if their guess matches a real alternative, tell them who tried it and how it went. That moment is often what they remember.
+3. **Reveal.** What was actually done, by whom, when, and what it cost. Put it next to their guess: if their guess matches a real alternative, tell them who tried it and how it went. That moment is often what they remember. In Walk or standalone-guide mode, follow the intuition with a concrete worked trace on tiny numbers (and explicit shapes/interfaces) — never leave a core mechanism as a one-sentence summary or pure metaphor.
 4. **Build it** into the toy (Rebuild; wait if the learner writes it), or read it in the real artifact (Walk): the original source, paper or document, at the smallest excerpt that shows the idea.
 5. **Break it.** Remove the idea, one rule at a time, and have them predict what fails before running it (in Walk, or where nothing runs, drop an assumption and trace what breaks). Wait for the prediction, then run or trace it. A rule whose removal changes nothing wasn't understood, or isn't needed yet.
 6. **Bridge.** One pointer to where this idea lives in the modern system and what has been added since ("this is the ancestor of `kernel/sched/`; it later gained priorities and per-CPU queues, which are steps 12 and up").
@@ -120,6 +134,10 @@ The same discipline (a working whole each step, a ladder with "Where we are", re
 - **The literal first version may be the wrong seed.** Too big, too hardware-specific, or unreadable today. Read it as a reference; build from something holdable.
 - **Toy creep.** A toy that grows features nobody's step needed becomes a second project and buries the ideas.
 - **Answering for them.** When the learner hesitates, the urge is to explain. Narrow the question instead; the struggle is the point, until signals say it's too much.
+- **Metaphor-only reveals.** Saying an optimizer "acts like a ball rolling downhill" or RL "pushes good answers up" feels clear while hiding how the mechanism works. Always ground the metaphor in a tiny worked numerical trace or derivation.
+- **Grab-bag steps and uneven depth.** Giving a trivial step and a core architectural pivot the same word budget starves the pivot and pads the trivial step. Split dense pivots; don't pack unrelated upgrades into one step.
+- **Architecture-only bias (skipping the plumbing).** Headline features feel cleaner than optimizers, schedules, data cleaning, batching or memory bandwidth, so ladders silently drop the glue that makes the real system work.
+- **Throwaway examples.** Inventing a fresh toy every chapter breaks continuity; keep one persistent micro-world across each act so the learner watches one system grow.
 
 ## Facts as of
 

@@ -44,7 +44,7 @@
       "source": "./",
       "strict": false,
       "description": "Learns any complex thing by rebuilding it from its earliest working ancestor: a ladder of real pressures, each answered by an idea you predict first, add to a toy, break on purpose and map onto the modern system.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "license": "MIT",
       "category": "productivity",
       "tags": ["learning", "history", "first-principles", "incremental", "education"],
