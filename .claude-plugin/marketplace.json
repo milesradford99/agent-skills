@@ -106,6 +106,17 @@
       "skills": ["./skills/miao-yanliang-macro-lens"]
     },
     {
+      "name": "cross-asset-regime-lens",
+      "source": "./",
+      "strict": false,
+      "description": "Reads where markets stand with a top-down cross-asset framework (liquidity, credit, leverage and positioning, policy, industry supply) that lands on A-shares and Hong Kong: weekly regime reads, event reads, supply-chain price tracking and long-form drafts, with a public source list, source grading and falsifiable calls. Conditional allocation logic only; no stock picks or price targets.",
+      "version": "0.1.1",
+      "license": "MIT",
+      "category": "research",
+      "tags": ["macro", "cross-asset", "liquidity", "china", "supply-chain", "research"],
+      "skills": ["./skills/cross-asset-regime-lens"]
+    },
+    {
       "name": "webnovel-workflow",
       "source": "./",
       "strict": false,

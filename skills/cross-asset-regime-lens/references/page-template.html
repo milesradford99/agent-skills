@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<!--
+  周度定位网页模板（模板 A 的网页版）。用法见 references/templates.md 的「模板 E」。
+  只改下面 id="report" 的 JSON，不改样式和脚本。JSON 里的文字按纯文本渲染，只认两种记号：
+  **加粗** 和 [D] [E] [R] [I] [S] 标签。链接只接受 https。没有仓位框架时删掉 position 字段，整节和导航项都会隐藏。
+  当前填的是 2026-12-09 的一次真实分析，仅作示例；数据要重新取。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨资产周度定位</title>
+<meta name="claude:search" content="一份跨资产周度市场定位报告，按流动性、信用、杠杆与仓位、政策、产业供需、估值与叙事六层判断市场阶段，最后落到A股和港股。页面以钴蓝标题条开头，主图是六层阶段梯，下面有跨资产回撤图、隐含波动率、因果链、观察点日程、条件化仓位框架和数据缺口。类似券商策略周报或宏观数据表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a weekly strategy datasheet for someone positioning money, dense and exact
+   IDEA an engineering datasheet: one finding, then six layers read like gauges on a test bench
+   PICTURE the six-layer stage ladder, each layer a four-stage track with the current stage lit
+   COLOUR white ground, black ink, cobalt #1240e0 title strip and lit stages, pale #eef2ff zones; night #0a0d18
+   TYPE Space Grotesk for figures, Noto Sans SC for Chinese text
+   LAYOUT strip with finding and key figures; ladder full width; then two-column panels, stacking under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#545a6a,#9aa3b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d3d9ea,#273050);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--warn:light-dark(#b42318,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--co);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 40px;align-items:end}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.12;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance;font-weight:700}
+.asof{margin:0 0 10px;font-size:14px;opacity:.85}
+.conf{margin:0;font-size:15px;background:rgba(255,255,255,.12);padding:10px 12px;border-radius:4px}
+.strip .tag{color:#fff;border-color:rgba(255,255,255,.5)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.25)}
+.kpi{background:var(--co);padding:10px 12px}
+.kpi b{display:block;font:600 clamp(20px,2.4vw,26px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;opacity:.85}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px 18px;overflow-x:auto;padding:10px max(5vw,16px);font-size:14px;white-space:nowrap}
+nav a{color:var(--co2);text-decoration:none;flex:none;padding:6px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:70ch}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.ladder{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:9.5em minmax(0,2.2fr) minmax(0,2.4fr);gap:10px 18px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.ln{font-weight:700}.ln small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.st{font-size:13px;text-align:center;padding:9px 2px;background:var(--zone);color:var(--mute);border-radius:2px;line-height:1.25}
+.st.on{background:var(--co);color:#fff;font-weight:700;box-shadow:0 0 0 2px var(--co)}
+.ev{font-size:14px;line-height:1.5}
+.ev em{font-style:normal;color:var(--mute)}
+.tag{font:600 12px/1 "Space Grotesk",sans-serif;padding:2px 4px;border:1px solid var(--line);border-radius:3px;color:var(--co2);white-space:nowrap;vertical-align:1px}
+.zone{background:var(--zone)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 44px}
+.dd{display:grid;gap:2px}
+.dr{display:grid;grid-template-columns:7.5em 6.2em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.dr .d{font-family:"Space Grotesk",sans-serif;color:var(--mute);white-space:nowrap}
+.bar{position:relative;height:16px;background:var(--bg);border:1px solid var(--line)}
+.bar i{position:absolute;right:0;top:0;bottom:0;background:color-mix(in srgb,var(--co) 22%,transparent)}
+.bar u{position:absolute;right:0;top:3px;bottom:3px;background:var(--co)}
+.dr .v{font:600 14px "Space Grotesk",sans-serif;text-align:right;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.legend i,.legend u{display:inline-block;width:14px;height:10px;margin:0 4px 0 10px;vertical-align:0}
+.legend i{background:color-mix(in srgb,var(--co) 22%,transparent);border:1px solid var(--line)}.legend u{background:var(--co)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink);white-space:nowrap}
+td.n{text-align:right;font-family:"Space Grotesk",sans-serif;white-space:nowrap}
+tr.cur td{font-weight:700}
+.nw{white-space:nowrap}
+.chain{list-style:none;margin:0;padding:0;counter-reset:c}
+.chain li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);counter-increment:c}
+.chain li::before{content:counter(c);font:600 18px "Space Grotesk",sans-serif;color:var(--co2)}
+.chain .ab{font-weight:700}
+.chain .ko{font-size:14px;color:var(--mute)}
+.chain li.weak{background:color-mix(in srgb,var(--warn) 7%,transparent)}
+.chain li.weak .ab::after{content:"  最弱一环";color:var(--warn);font-size:13px;font-weight:500}
+.box{border:1px solid var(--line);padding:14px 16px;border-radius:4px;background:var(--bg)}
+.box h3:first-child{margin-top:0}
+.note{border-left:3px solid var(--co);padding:10px 14px;background:var(--zone);font-size:15px;margin:14px 0}
+ul.tight{margin:0 0 12px;padding-left:1.2em}ul.tight li{margin:4px 0}
+.src{font-size:14px;columns:2 22em;column-gap:32px}
+.src li{break-inside:avoid;margin:3px 0}
+.src a{color:var(--co2)}
+footer{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:860px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.row{grid-template-columns:minmax(0,1fr)}.st{font-size:12px;padding:8px 1px}
+.dr{grid-template-columns:5.6em minmax(0,1fr) 4.2em}.dr .d{display:none}
+table{font-size:13px}th,td{padding:6px 4px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}.stack td.n{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.st.on{animation:lit .6s ease-out both}@keyframes lit{from{background:var(--zone);color:var(--mute)}}}
+</style>
+</head>
+<body>
+<header class="band strip"><div class="wrap">
+ <div><p class="asof" id="asof"></p><h1 id="finding"></h1><p class="conf" id="conf"></p></div>
+ <div class="kpis" id="kpis"></div>
+</div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+
+<section class="band" id="layers"><div class="wrap">
+ <h2 id="layers-h"></h2><p class="lede" id="layers-lede"></p>
+ <div class="ladder" id="ladder"></div>
+</div></section>
+
+<section class="band zone" id="order"><div class="wrap cols">
+ <div><h2 id="order-h"></h2><p class="lede" id="order-lede"></p><div class="dd" id="dd"></div><p class="legend" id="dd-legend"></p></div>
+ <div><h3>读法</h3><div id="order-read"></div></div>
+</div></section>
+
+<section class="band" id="vol"><div class="wrap cols">
+ <div>
+  <h2 id="vol-h"></h2><p class="lede" id="vol-lede"></p>
+  <div class="scroll"><table><thead><tr><th>指数</th><th>读数</th><th>历史分位</th><th>近一年分位</th></tr></thead><tbody id="voltab"></tbody></table></div>
+  <p class="legend" id="vol-term"></p>
+ </div>
+ <div>
+  <h3 id="base-h"></h3>
+  <div class="scroll"><table><thead><tr><th>条件</th><th>独立段数</th><th>12 个月中位</th><th>3 个月内回撤 中位/最差</th></tr></thead><tbody id="basetab"></tbody></table></div>
+  <div id="vol-read"></div><p class="legend" id="vol-limits"></p>
+ </div>
+</div></section>
+
+<section class="band zone" id="chain"><div class="wrap cols">
+ <div><h2 id="chain-h"></h2><p class="lede">每一环后面写的是推翻它的观察。</p><ol class="chain" id="chainlist"></ol></div>
+ <div>
+  <h3 id="weak-h"></h3><div id="weak-p"></div>
+  <h3>对立解释</h3><div id="rival-p"></div>
+  <h3 id="ana-h"></h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>相同点</th><th>不同点</th></tr></thead><tbody id="anatab"></tbody></table></div>
+ </div>
+</div></section>
+
+<section class="band" id="ah"><div class="wrap cols">
+ <div><h2 id="ah-h"></h2><div id="ah-left"></div></div>
+ <div id="ah-right"></div>
+</div></section>
+
+<section class="band zone" id="watch"><div class="wrap">
+ <h2 id="watch-h"></h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>日期（北京时间）</th><th>事件或指标</th><th>阈值或方向</th><th>如果出现，影响哪一层</th></tr></thead><tbody id="watchtab"></tbody></table></div>
+</div></section>
+
+<section class="band" id="falsify"><div class="wrap cols">
+ <div><h2 id="fal-h"></h2><ul class="tight" id="fal-list"></ul></div>
+ <div class="box"><h3>核实后没有采纳的说法</h3><ul class="tight" id="rej-list"></ul></div>
+</div></section>
+
+<section class="band zone" id="pos"><div class="wrap">
+ <h2 id="pos-h"></h2><p class="note" id="pos-note"></p>
+ <div class="cols"><div id="pos-left"></div><div id="pos-right"></div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>条件</th><th>出现时的调整方向</th></tr></thead><tbody id="postab"></tbody></table></div>
+</div></section>
+
+<section class="band" id="gaps"><div class="wrap cols">
+ <div><h2>缺口</h2><h3>缺失的数据</h3><ul class="tight" id="gap-miss"></ul></div>
+ <div><h3>只有二手来源的事实</h3><ul class="tight" id="gap-sec"></ul><p class="legend" id="gap-note"></p></div>
+</div></section>
+
+<section class="band zone" id="sources"><div class="wrap">
+ <h2>来源</h2><ul class="src" id="srclist"></ul>
+ <footer><p id="foot"></p></footer>
+</div></section>
+
+<script type="application/json" id="report">
+{
+ "title": "跨资产周度定位 2026-12-09",
+ "asof": "截至 2026-12-09 14:55（北京时间） · 美联储议息结果公布前 · 首次运行，没有上周基线",
+ "finding": "外部流动性仍在收紧，A 股杠杆出清过半；反弹缩量，偏防守，等放量和信用确认",
+ "confidence": "**置信度：中。**封顶原因：美联储今晚议息（北京时间 12/10 03:00）、美国 11 月 CPI 12/10 公布、日本央行 12/18（暂定），都在 5 个交易日内；韩国杠杆、两融担保比例、CDS、估值分位只有 [E] 转述。",
+ "kpis": [
+  ["5.01%", "美债 10 年，10/1 高点 5.24%"],
+  ["2.88%", "10 年 TIPS 实际利率"],
+  ["124.6", "广义美元指数，半年新高"],
+  ["3.63%", "高收益利差，11/25 高点 3.77%"],
+  ["21.83", "VIX，历史 72% 分位"],
+  ["2.23 万亿", "两融，峰值以来 -26.6%"]
+ ],
+ "layers": {
+  "title": "六层里只有政策在帮忙：流动性和信用仍在压，杠杆刚出清",
+  "lede": "按从上到下的顺序判断：上层定方向，下层定幅度和结构。上下层冲突时以上层为准。标签：[D] 一手或可复算数据，[E] 第三方转述，[R] 传闻，[I] 推断。",
+  "items": [
+   {"name": "1 流动性", "scope": "全球", "stages": ["扩张", "边际收紧", "抽流动性", "修复"], "current": 1,
+    "evidence": "美联储 9 月起重新加息，今晚加 25bp 的定价约 95% [E]；广义美元指数 12/3 创半年新高 [D]。", "note": "11/20–26 一度进入抽流动性，已退出，但美元和利率都没进入修复。"},
+   {"name": "2 信用", "scope": "美国", "stages": ["平稳", "局部走阔", "扩散", "修复"], "current": 1,
+    "evidence": "高收益利差从 8/28 的 2.60% 升到 11/25 的 3.77%，12/7 为 3.63% [D]；CoreWeave 5 年 CDS 约 1,447bp，Oracle 约 377bp [E]，大型科技公司的利差只扩大约 15bp。", "note": "裂缝集中在 AI 融资链；12 月初利差重新走阔，离扩散不远。"},
+   {"name": "3 杠杆与仓位", "scope": "A 股、韩股", "stages": ["加杠杆", "拥挤", "去杠杆中", "出清"], "current": 3,
+    "evidence": "两融从 6/25 的 3.03 万亿元降到 11/26 的 2.13 万亿元（-29.6%），之后回升 4.3% [D]；担保比例 241% [E]；VIX 期限结构升水 [D]。", "note": "出清早期：成交仍比年内日均低约 36%，没有放量确认。"},
+   {"name": "4 政策裁判", "scope": "国内", "stages": ["收紧", "中性", "被动托底", "主动出手"], "current": 2,
+    "evidence": "融资保证金比例 11/30 起降到 80%，维保比例可以动态调整 [E]；12/7 政治局会议首提「完善资本市场稳市机制」[E]。", "note": "还没看到国家资金直接买入的数据。美联储方面是收紧。"},
+   {"name": "5 产业供需", "scope": "存储 / AI 链", "stages": ["紧缺加速", "紧平衡", "松动", "过剩"], "current": 1,
+    "evidence": "TrendForce 预计 4Q 常规 DRAM 合约价环比涨 10–15%，含 HBM 涨 15–20% [E]；中国 11 月 PPI 同比 +5.3% [D]。", "note": "价格仍在涨，但没有加速的证据；TrendForce 预计 2027 年下半年涨幅收窄到每季 0–5%。"},
+   {"name": "6 估值与叙事", "scope": "A 股、美股", "stages": ["主题驱动", "验证期", "去泡沫", "盈利重估"], "current": 2,
+    "evidence": "创业板 6/25–11/26 跌 50.8%，史上第二大跌幅 [E]；沪深 300 跌 20.7% 后，10 年市盈率分位仍约 65% [E]。", "note": "好坏公司一起跌，估值还不便宜；美股远期估值缺数据。"}
+  ]
+ },
+ "order": {
+  "title": "先见顶的资产没有先见底",
+  "lede": "按见顶日期排列。浅色是见顶后的最大回撤，深色是当前距高点的回撤。",
+  "legend": "创业板用 12/9 盘中价；韩股只知道 6 月高点约 9,000 点，最深一栏按当前值画",
+  "assets": [
+   {"name": "比特币", "peak": "2025-10-06", "trough": 67, "current": 62, "tag": "E"},
+   {"name": "恒生指数", "peak": "2025-10", "trough": 22, "current": 20, "tag": "E"},
+   {"name": "黄金", "peak": "2026-01-28", "trough": 38, "current": 32, "tag": "E"},
+   {"name": "韩国 KOSPI", "peak": "2026-06", "trough": 41, "current": 41, "tag": "E"},
+   {"name": "沪深 300", "peak": "2026-06-22", "trough": 22.9, "current": 20.7, "tag": "D"},
+   {"name": "创业板指", "peak": "2026-06-25", "trough": 50.8, "current": 48, "tag": "E"},
+   {"name": "标普 500", "peak": "2026-10-06", "trough": 11.6, "current": 7.2, "tag": "D"}
+  ],
+  "read": [
+   "见顶顺序：比特币（2025-10-06）→ 恒指（2025 年 10 月，[E] 未核实具体日）→ 黄金（2026-01-28）→ 韩股、沪深 300、创业板（2026 年 6 月下旬，同一周）→ 标普 500（2026-10-06）。美债 10 年收益率 10 月 1 日见高点 5.24%，和标普见顶只差 3 个交易日。",
+   "「先见顶的先见底」这个假设**只对了一半**：黄金 11/25 见低后反弹约一成 [E]，A 股 11/26、标普 11/20 见低；但最早见顶的比特币 12/5–8 还在创新低 [E]。比特币仍在下跌，说明投机性流动性还没修复。",
+   "**11 月 20–26 日是一次抽流动性：**VIX 11/20 收于 35.89 [D]，MOVE 同日约 106 [E]，高收益利差 11/25 走到 3.77% [D]，黄金 11/25 跌到约 3,446 美元 [E]，A 股 11/26 见低。股票、黄金、比特币同跌，避险资产失效。之后各项读数回落，但美元没有跟着回落：广义美元指数 12/3 创半年新高 124.6 [D]。"
+  ]
+ },
+ "vol": {
+  "title": "VIX 偏高但不极端，期限结构正常",
+  "lede": "Cboe 公开数据，2026-12-08 收盘，references/vol_study.py 计算 [D]。",
+  "table": [["VIX", "21.83", "71.6%", "84.1%"], ["VIX3M", "22.82", "74.2%", "84.9%"], ["VXN 纳指 100", "30.50", "89.5%", "90.9%"], ["VXFXI 中国大盘股", "25.84", "57.4%", "61.9%"], ["VXEEM 新兴市场", "31.14", "89.9%", "60.7%"], ["GVZ 黄金", "29.64", "96.6%", "74.6%"], ["OVX 原油", "38.65", "62.8%", "9.1%"]],
+  "term": "VIX9D 23.37 / VIX 21.83 / VIX3M 22.82，VIX/VIX3M = 0.957，升水，不是恐慌结构。9 天期高于 30 天期，说明今晚的议息被定价。标普过去 20 日实现波动 26.1，**高于** VIX 4.3 个点：期权市场比最近实际发生的波动更平静。",
+  "base_title": "基准率（标普 500，1990–2026，价格指数）",
+  "base": [["全部交易日", "—", "+11.9%", "-3.0% / -42.2%"], ["VIX 20–25（当前）", "71", "+10.1%", "-4.2% / -41.3%"], ["VIX 30–40", "39", "+20.6%", "-3.7% / -40.0%"], ["VIX ≥ 40", "13", "+30.8%", "-9.3% / -32.5%"], ["VIX 高于 VIX3M 5% 以上", "22", "+23.8%", "-3.8% / -30.6%"]],
+  "base_current": 1,
+  "read": [
+   "当前所在的 20–25 档，之后 12 个月的表现不比平时好：这一档往往是趋势刚破坏的阶段。优势只集中在 VIX ≥ 30 或期限结构倒挂之后，而且这两种情况的样本只有十几到三十几段。**现在的读数不构成加仓条件。**",
+   "VIX 20–25 时，83% 的交易日隐含波动高于随后 21 天的实现波动，所以这时买期权通常是付高价。另外，黄金波动率 GVZ 处在历史 96.6% 分位，金价本身已经不稳，用它做对冲的成本很高。"
+  ],
+  "limits": "样本局限：长序列只有美股，标普是历史上最强的市场之一，结论不能直接搬到 A 股和港股。A 股没有可回测的公开隐含波动率序列；VXFXI 是美股市场对中国大盘股的预期。恒指波幅指数 VHSI 的当日读数没有取到。"
+ },
+ "chain": {
+  "title": "A 股的下跌先于美国信用紧张，主线是杠杆自身出清",
+  "links": [
+   {"ab": "6 月：亚洲科技杠杆过热 → 见顶出清", "ev": "两融 6/25 达 3.03 万亿元 [D]；韩国融资余额 6 月约 38–39 万亿韩元 [E]；韩股 6/22–7/30 跌约 39% [E]", "ko": "推翻：能找到 6 月的外部冲击，并且它能解释两地同周见顶"},
+   {"ab": "美国通胀粘性 → 美联储 9 月重启加息，12 月大概率再加", "ev": "FedWatch 约 95%，路透调查 93 位经济学家全部预期加息 [E]", "ko": "推翻：今晚不加息，或点阵图显示明年降息"},
+   {"ab": "高实际利率 → AI 资本开支融资成本上升 → 高杠杆的算力租赁商先承压", "ev": "10 年 TIPS 2.88% [D]；CoreWeave CDS 超过 1,000bp 的困境线 [E]；10–11 月加深了科技股的下跌 [I]", "ko": "推翻：CoreWeave CDS 回到 1,000bp 以下，且延期的发行重启", "weak": true},
+   {"ab": "11/20–26 抽流动性高峰 → 股票、黄金、比特币同跌", "ev": "VIX 35.89（11/20）[D]，高收益利差 3.77%（11/25）[D]，黄金约 3,446 美元（11/25）[E]", "ko": "推翻：事后数据显示当周黄金 ETF 是净流入（说明不是被迫抛售）"},
+   {"ab": "国内托底切断被动卖出 → 11/26 见低，11/27 创业板单日涨 11.6%", "ev": "保证金比例降到 80%（11/30 实施）[E]；两融回升 4.3% [D]", "ko": "推翻：两融重新跌破 2.13 万亿元"},
+   {"ab": "下一步：反弹能否延续，取决于美元和利率见顶，以及成交能否回到 2 万亿元", "ev": "12/8 成交 1.56 万亿元 [E]；美元仍在新高 [D] [I]", "ko": "推翻：成交在美元走强时放量，说明国内资金已经独立定价"}
+  ],
+  "weakest_title": "最弱的一环：第 3 环",
+  "weakest": ["「AI 融资压力 → 亚洲科技杠杆出清」在时间上对不上：韩股和创业板 6 月下旬就见顶了，CoreWeave 的 CDS 到 10 月才急升 [E]，美债收益率 10 月 1 日才见高点 [D]。所以美国利率和信用最多是 10–11 月**加深**了下跌，而不是下跌的起点。要确认这一环，需要证据显示 6 月的抛售是被海外 AI 预期变化触发的，例如当时的外资流出数据或海外存储链的预期下修。"],
+  "rival": [
+   "A 股这轮是**国内杠杆和拥挤度的自我出清**：6 月两融 3.03 万亿元 [D]、1 月单日成交 3.99 万亿元 [E] 的过热，和外部流动性关系不大；托底政策切断了被动卖出，于是 11/26 见低。照这个解释，美联储加息对 A 股的影响有限。",
+   "**区分两者的观察：**如果美国高收益利差再创新高（> 3.77%）而 A 股成交放大、两融继续回升，说明 A 股在独立定价，对立解释成立；如果两者同步下跌，说明主线成立。"
+  ],
+  "analogy_title": "历史类比：2015 年创业板",
+  "analogy": [
+   ["创业板短期跌幅相近：2015 年 6–9 月 -55.9%，这轮 6/25–11/26 -50.8% [E]", "2015 年是场外配资强平；这轮两融担保比例 241%（11/26）[E]，券商基本没有强平"],
+   ["都有政策托底，并且都赶上美联储 12 月加息（2015-12-16 首次加息）", "2015 年美债 10 年约 2.2%；现在 5.0%，实际利率 2.9% [D]，外部约束紧得多"],
+   ["都是从杠杆和主题过热开始", "这轮下跌用了 5 个月，2015 年 3 个月；2016 年 1 月熔断那次再跌，是当时的特有机制"]
+  ]
+ },
+ "landing": {
+  "title": "落到 A 股和港股：缩量反弹，只能算跟随",
+  "left": [
+   "**成交额**：12/8 沪深两市约 1.56 万亿元 [E]，比年内日均 2.45 万亿元（截至 11/17）[E] 低约 36%；11/19 的年内最低是 1.31 万亿元。成交没有回到 2 万亿元以上，**反弹是跟随，不是国内资金在自主定价**。",
+   "**两融**：12/8 为 2.226 万亿元 [D]，比 11/26 的低点 2.135 万亿元回升 4.3%；融资买入额从 1,000 亿元回到 1,563 亿元。被迫卖出已经停了，但余额仍比 6/25 峰值低 26.6%。",
+   "**港股**：恒指 12/8 收 22,552.78 点，恒生科技 3,548.75 点 [E]。南向当天净买入 98.31 亿港元，其中盈富基金 40.26 亿 [E]：内地资金在买宽基，不是在追个股。"
+  ],
+  "right": [
+   {"h": "定价权在海外的板块", "p": "算力、半导体、存储、光模块，跟随美股和韩股。韩股 12/8 收 5,328.41 点，外资单日净卖出约 1 万亿韩元 [E]；美国 AI 信用链仍在走阔。这些板块目前缺少独立上涨的条件 [I]。"},
+   {"h": "定价权在国内的板块", "p": "银行、红利、消费、地产，主要看国内政策和资金。12/7 政治局会议首提「完善资本市场稳市机制」[E]，融资保证金比例 11/30 起降到 80% [E]。银行指数近期创新高的报道 [E] 与「国内定价资产先修复」一致。"},
+   {"h": "国内实际利率", "p": "10 年国债 1.54%（12/8）[E]。11 月 CPI 同比 0.6%、PPI 同比 5.3% [D]：按 CPI 算实际利率约 +0.9%，按 PPI 算约 -3.8%，两种口径方向相反。中美实际利率差（美 10 年 TIPS 2.88%）仍然很大，人民币资产承受外部压力 [I]。"}
+  ]
+ },
+ "watch": {
+  "title": "下周观察点：先看今晚议息和明晚 CPI",
+  "rows": [
+   ["12/10 03:00", "美联储议息结果和点阵图", "25bp 是预期；加 50bp 或点阵图上移为鹰派，暂停为鸽派", "1 流动性、4 政策"],
+   ["12/10 21:30", "美国 11 月 CPI", "核心环比是否高于 0.3%", "1 流动性"],
+   ["12/14（暂定）", "美债 30 年期拍卖", "投标倍数是否低于近 6 次均值、尾差是否为正", "1 流动性"],
+   ["12/15–16", "美国 PPI、零售销售", "是否支持继续加息", "1 流动性"],
+   ["12 月中旬", "中国 11 月金融和经济活动数据；中央经济工作会议（日期未公布）", "稳市机制有没有具体工具（平准基金、专项再贷款额度）", "4 政策"],
+   ["12/18（暂定）", "日本央行议息", "加息会不会引发日元套息平仓", "1 流动性、3 杠杆"],
+   ["每日", "高收益利差", "高于 3.77% 为扩散，低于 3.40% 为修复", "2 信用"],
+   ["每日", "A 股成交额、两融余额", "成交连续 5 日 ≥ 2 万亿元；两融高于 2.30 或低于 2.13 万亿元", "3 杠杆与仓位"],
+   ["每日", "广义美元指数、10 年 TIPS", "美元回落到 122 以下、TIPS 回落到 2.6% 以下", "1 流动性"],
+   ["每日", "VIX/VIX3M", "高于 1.0 为倒挂", "3 杠杆与仓位"]
+  ]
+ },
+ "falsify": {
+  "title": "证伪信号：出现任意一条，本周判断要重做",
+  "items": [
+   "**信用扩散：**高收益利差收盘高于 3.77%（11/25 高点），且投资级利差到 1.00% 以上。第 2 层改判为「扩散」，仓位框架里的加仓条件全部作废。",
+   "**杠杆再去化：**两融余额跌破 2.13 万亿元（11/26 低点）。第 3 层从「出清」退回「去杠杆中」。",
+   "**流动性修复（往好的方向）：**美联储暂停或转鸽，同时 10 年 TIPS 回落到 2.6% 以下、广义美元指数回落到 122 以下。第 1 层改判为「修复」，方向应转向均衡。",
+   "**政策升级：**出现国家资金直接入市的专项工具，或中央经济工作会议给出具体的平准安排。第 4 层改判为「主动出手」。",
+   "**恐慌重来：**VIX/VIX3M 高于 1.0（期限结构倒挂），且 A 股成交回落到 1.3 万亿元以下。"
+  ],
+  "rejected": [
+   "某站点 12/8 给出沪深 300 市盈率 20.47、分位 16.23%：和 11/24 其他两个站点的约 13.4 倍、10 年分位约 65% 口径不一致，未采纳。",
+   "一篇报道称韩股 12/8「跌到 6,600 点一带」：其他所有来源都是 5,300 点上方，这篇文章是旧文，未采纳。",
+   "某站点把 35.89 写成 MOVE 的近期峰值：这是 VIX 11/20 的读数，未采纳。",
+   "搜索结果里混入的 2025-12-08 港股数据（恒指 25,765 点、南向 15.4 亿港元）：是去年同日的，未采纳。"
+  ]
+ },
+ "position": {
+  "title": "仓位框架：均衡偏防守，用宽基和红利，不选结构",
+  "note": "**这是条件化的分析框架，不是投资建议。**它不针对任何个人的持仓和风险承受能力，不点个股、不给价位和买卖时点。请按自己的情况决定。",
+  "left": [
+   {"h": "方向：偏防守", "p": "依据：第 1 层边际收紧（美元半年新高、美联储仍在加息、实际利率 2.9%）；第 2 层局部走阔，而且 12 月初又在变宽；第 3 层刚进入出清，还没有放量确认。三层里没有一层在给进攻信号。"},
+   {"h": "防守与进攻的比例", "p": "**防守资产占比偏高到居中的区间**，不推到极端。偏高是因为上两层仍在压；不到极端，是因为杠杆已经出清过半，国内政策底已经出现，第 1 层也已经过了 11 月下旬的抽流动性高峰。"},
+   {"h": "工具层级：宽基和行业指数", "p": "成交还没放量，板块也没有分化，所以现在用宽基 ETF、红利、银行这类国内定价的指数，不选结构。**切换条件：**成交连续 5 个交易日在 2 万亿元以上，并且科技板块里出现分化（不是普涨普跌）。"}
+  ],
+  "right": [
+   {"h": "隐含波动率条件：未满足", "p": "VIX 21.83，在 20–25 档，期限结构升水，不在极端区间。要把它当作转向宽基进攻的条件，需要 VIX ≥ 30 或 VIX/VIX3M > 1.05，**同时**第 2 层不是「扩散」。即使满足，也要分批进入：VIX ≥ 40 后 3 个月内回撤的中位数是 -9.3%，13 段里最差的一段是 -32.5%。隐含波动率高时期权贵，不适合买期权。"},
+   {"h": "对冲", "p": "短久期现金和货币类资产是当前唯一稳定的对冲。**黄金**在 11 月下旬抽流动性时和股票一起跌，而且实际利率高、波动率在历史 96.6% 分位，对冲作用打折。**美债长端**在加息周期里可能和股票同向下跌，不能当对冲 [I]。如果再出现一次抽流动性，除了现金，其他对冲都可能同时失效。"}
+  ],
+  "rows": [
+   ["**加：**成交连续 5 日 ≥ 2 万亿元，两融回到 2.30 万亿元以上（11/5 水平），高收益利差回到 3.40% 以下，广义美元指数从高点回落", "向均衡调整，先加宽基，等板块分化后再考虑行业指数"],
+   ["**加：**VIX ≥ 30 或期限结构倒挂，且信用没有扩散", "分批向宽基加，每批之间留出回撤空间"],
+   ["**减：**美联储加息 50bp 或点阵图上移，美元继续创新高", "进一步向防守端调整，压缩海外定价的科技敞口"],
+   ["**减：**高收益利差破 3.77%，或两融跌破 2.13 万亿元", "向防守端调整，只留现金类对冲"],
+   ["**框架失效：**国内出现直接入市的专项工具，或美联储转向降息", "停止使用这个框架，重新做一次分析"]
+  ]
+ },
+ "gaps": {
+  "missing": [
+   "恒指波幅指数 VHSI、韩国 VKOSPI 的当日读数",
+   "韩国 12 月的信用融资余额（KOFIA 从本环境访问超时）",
+   "两融平均维持担保比例 12 月的读数（最新是 11/26 的 241.19%）",
+   "汇金或国家队 11–12 月的买入数据",
+   "标普 500 远期市盈率、A 股一致预期的上修或下修、市场宽度",
+   "中央经济工作会议的召开日期；美债 10 年期拍卖日期",
+   "创业板指 12/8 收盘点位（只拿到 12/9 盘中 2,306 点，未用于判断）"
+  ],
+  "secondary": [
+   "FedWatch 加息概率：各家转述在 92%–98% 之间，日期不同",
+   "Oracle 和 CoreWeave 的 CDS：媒体转述的 S&P 数据，各家数字不同",
+   "比特币和黄金的当前价格：比特币有 4.1 万和 4.7 万美元两种口径，黄金有 3,446 和 3,832 美元两个低点说法",
+   "韩股和恒指的高点日期和点位",
+   "沪深 300 估值分位（约 65%，10 年口径，11/24）",
+   "存储合约价：TrendForce 新闻稿；三星涨价 20% 是韩媒报道，公司未确认"
+  ],
+  "note": "产业层只核了存储这一条链，其他涨价链（如 PCB、电子布）没有检查。"
+ },
+ "sources": [
+  {"tag": "D", "text": "美国财政部收益率曲线（名义、实际）", "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"},
+  {"tag": "D", "text": "FRED：高收益利差、投资级利差、广义美元指数", "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"},
+  {"tag": "D", "text": "Cboe 波动率指数和 SPX 历史数据", "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"},
+  {"tag": "D", "text": "东方财富两融汇总（沪深 300 点位同表）", "url": "https://data.eastmoney.com/rzrq/"},
+  {"tag": "D", "text": "新华网：国家统计局解读 11 月 CPI 和 PPI", "url": "https://www.news.cn/fortune/20261209/054b95d22f0a4e77aa736efc55298efb/c.html"},
+  {"tag": "E", "text": "界面新闻：12/8 A 股收评", "url": "https://www.jiemian.com/article/15422002.html"},
+  {"tag": "E", "text": "21 财经：成交额创年内低位", "url": "https://m.21jingji.com/article/20261117/herald/ae596da9e9e7d86160f0aca95e4b2dc8.html"},
+  {"tag": "E", "text": "21 财经：创业板指史上第二大跌幅", "url": "https://www.21jingji.com/article/20261130/herald/f534e54609b2d804ba664139490596ea.html"},
+  {"tag": "E", "text": "证券时报：两融强平一线调查", "url": "https://www.stcn.com/article/detail/4027167.html"},
+  {"tag": "E", "text": "新浪财经：融资保证金比例降至 80%", "url": "https://finance.sina.com.cn/china/2026-11-30/doc-inkamvpu8249013.shtml"},
+  {"tag": "E", "text": "央视网：动态调整维保比例", "url": "https://finance.cctv.com/2026/11/25/ARTITi1HwQp1KKJa4QJDXdbr261125.shtml"},
+  {"tag": "E", "text": "澎湃：政治局会议首提稳市机制", "url": "https://www.thepaper.cn/newsDetail_forward_34647993"},
+  {"tag": "E", "text": "FX168：12/8 恒指收盘", "url": "https://www.fx168news.com/express/fastnews/1481832"},
+  {"tag": "E", "text": "东方财富：12/8 南向资金", "url": "https://finance.eastmoney.com/a/202612083950233693.html"},
+  {"tag": "E", "text": "中国货币网：国债收益率", "url": "https://www.chinamoney.com.cn/chinese/sddsintigy/"},
+  {"tag": "E", "text": "Kiplinger：12 月议息", "url": "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary"},
+  {"tag": "E", "text": "The Edge：12/8 商品收盘", "url": "https://edgeconsultancykw.com/commodities-wrap-8-december-2026/"},
+  {"tag": "E", "text": "MOVE 指数读数", "url": "https://www.thetrading.tools/move-index"},
+  {"tag": "E", "text": "9fin：Oracle 和 CoreWeave CDS 创纪录", "url": "https://www.9fin.com/insights/oracle-coreweave-default-ai"},
+  {"tag": "E", "text": "TrendForce：3Q26 DRAM 营收与 4Q 合约价", "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html"},
+  {"tag": "E", "text": "MoneyToday：12/8 KOSPI 收盘", "url": "https://www.mt.co.kr/en/stock/2026/12/08/2026120815252393399"},
+  {"tag": "E", "text": "Crypto Briefing：比特币高点", "url": "https://cryptobriefing.com/bitcoin-down-32-percent-year-after-record/"},
+  {"tag": "E", "text": "BLS：CPI 发布日程", "url": "https://www.bls.gov/schedule/news_release/cpi.htm"}
+ ],
+ "footer": "方法：cross-asset-regime-lens 技能，周度定位模板 A 的网页版。仅为分析，不构成投资建议。"
+}
+</script>
+
+<script>
+{
+const R=JSON.parse(document.getElementById('report').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(D|E|R|I|S)\]/g,'<span class="tag">$1</span>');
+const href=u=>/^https:\/\//.test(u||'')?esc(u):'#';
+const $=id=>document.getElementById(id);
+const set=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
+const paras=a=>(a||[]).map(p=>`<p>${fmt(p)}</p>`).join('');
+const blocks=a=>(a||[]).map(b=>`<h3>${fmt(b.h)}</h3><p>${fmt(b.p)}</p>`).join('');
+const lis=a=>(a||[]).map(x=>`<li>${fmt(x)}</li>`).join('');
+
+if(R.title)document.title=R.title;
+set('asof',fmt(R.asof));set('finding',fmt(R.finding));set('conf',fmt(R.confidence));
+set('kpis',(R.kpis||[]).map(k=>`<div class="kpi"><b>${fmt(k[0])}</b><span>${fmt(k[1])}</span></div>`).join(''));
+
+const L=R.layers||{};
+set('layers-h',fmt(L.title));set('layers-lede',fmt(L.lede));
+set('ladder',(L.items||[]).map(r=>`<div class="row"><div class="ln">${fmt(r.name)}<small>${fmt(r.scope)}</small></div><div class="track">${(r.stages||[]).map((s,i)=>`<div class="st${i===r.current?' on':''}">${fmt(s)}</div>`).join('')}</div><div class="ev">${fmt(r.evidence)}${r.note?` <em>${fmt(r.note)}</em>`:''}</div></div>`).join(''));
+
+const O=R.order||{},A=O.assets||[];
+const top=Math.max(10,Math.ceil(Math.max(0,...A.map(a=>+a.trough||0),...A.map(a=>+a.current||0))/10)*10);
+set('order-h',fmt(O.title));set('order-lede',fmt(O.lede));
+set('dd',A.map(d=>`<div class="dr"><div>${fmt(d.name)} <span class="tag">${esc(d.tag)}</span></div><div class="d">${esc(d.peak)}</div><div class="bar" title="最深 -${esc(d.trough)}%"><i style="width:${(+d.trough||0)/top*100}%"></i><u style="width:${(+d.current||0)/top*100}%"></u></div><div class="v">-${esc(d.current)}%</div></div>`).join(''));
+set('dd-legend',`<i></i>见顶后最深 <u></u>当前${O.legend?`（${fmt(O.legend)}）`:''}`);
+set('order-read',paras(O.read));
+
+const V=R.vol||{};
+set('vol-h',fmt(V.title));set('vol-lede',fmt(V.lede));
+set('voltab',(V.table||[]).map(v=>`<tr><td>${fmt(v[0])}</td>${v.slice(1).map(x=>`<td class="n">${esc(x)}</td>`).join('')}</tr>`).join(''));
+set('vol-term',fmt(V.term));set('base-h',fmt(V.base_title));
+set('basetab',(V.base||[]).map((v,i)=>`<tr class="${i===V.base_current?'cur':''}"><td>${fmt(v[0])}</td>${v.slice(1).map(x=>`<td class="n">${esc(x)}</td>`).join('')}</tr>`).join(''));
+set('vol-read',paras(V.read));set('vol-limits',fmt(V.limits));
+
+const C=R.chain||{};
+set('chain-h',fmt(C.title));
+set('chainlist',(C.links||[]).map(c=>`<li class="${c.weak?'weak':''}"><div><div class="ab">${fmt(c.ab)}</div><div>${fmt(c.ev)}</div><div class="ko">${fmt(c.ko)}</div></div></li>`).join(''));
+set('weak-h',fmt(C.weakest_title));set('weak-p',paras(C.weakest));set('rival-p',paras(C.rival));
+set('ana-h',fmt(C.analogy_title));
+set('anatab',(C.analogy||[]).map(r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td></tr>`).join(''));
+
+const H=R.landing||{};
+set('ah-h',fmt(H.title));set('ah-left',paras(H.left));set('ah-right',blocks(H.right));
+
+const W=R.watch||{};
+set('watch-h',fmt(W.title));
+set('watchtab',(W.rows||[]).map(w=>`<tr><td class="nw">${fmt(w[0])}</td><td>${fmt(w[1])}</td><td>${fmt(w[2])}</td><td>${fmt(w[3])}</td></tr>`).join(''));
+
+const F=R.falsify||{};
+set('fal-h',fmt(F.title));set('fal-list',lis(F.items));set('rej-list',lis(F.rejected));
+
+const P=R.position;
+if(P){set('pos-h',fmt(P.title));set('pos-note',fmt(P.note));set('pos-left',blocks(P.left));set('pos-right',blocks(P.right));
+ set('postab',(P.rows||[]).map(r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td></tr>`).join(''));}
+else $('pos').hidden=true;
+
+const G=R.gaps||{};
+set('gap-miss',lis(G.missing));set('gap-sec',lis(G.secondary));set('gap-note',fmt(G.note));
+set('srclist',(R.sources||[]).map(s=>`<li>[${esc(s.tag)}] <a href="${href(s.url)}">${fmt(s.text)}</a></li>`).join(''));
+set('foot',fmt(R.footer));
+
+const navs=[['layers','分层阶段'],['order','跨资产顺序'],['vol','隐含波动率'],['chain','因果链'],['ah','落到 A 股和港股'],['watch','观察点'],['falsify','证伪信号'],['pos','仓位框架'],['gaps','缺口'],['sources','来源']];
+set('nav',navs.filter(n=>!$(n[0]).hidden).map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join(''));
+
+for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+}
+</script>
+</body>
+</html>
