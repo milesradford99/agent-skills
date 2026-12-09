@@ -79,6 +79,19 @@
 | 行业价格（化工、金属、电子材料） | 百川盈孚、卓创、上海有色网（SMM） | E | 多数收费 | 只能拿免费快讯和媒体转述 |
 | 专家交流、渠道调研 | 不公开 | R | — | 除非有公司公告或数据印证，否则一律按传闻处理 |
 
+## 6. 隐含波动率
+
+`references/vol_study.py` 会下载 Cboe 的数据，算出当前分位、VIX 期限结构、实现波动与隐含波动的对比，以及历史基准率。用法见 `references/frameworks.md` 的「隐含波动率」一节。
+
+| 数据 | 来源 | 标签 | 自动访问 | 说明 |
+|---|---|---|---|---|
+| 美股和跨资产波动率指数 | [Cboe 历史数据 CSV](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv)。把文件名里的 `VIX` 换成其他代码即可：`VIX9D`、`VIX3M`、`VXN`（纳指 100）、`VXFXI`（美股上市中国大盘股 ETF）、`VXEEM`（新兴市场 ETF）、`OVX`（原油）、`GVZ`（黄金）、`SPX`（标普 500 本身） | D | 可用（会重定向，curl 要加 `-L`） | VIX 从 1990 年开始，SPX 从 1975 年开始，其余大多从 2009–2011 年开始。SPX 是价格指数，不含股息 |
+| 美债隐含波动率（MOVE） | ICE 编制，没有免费的一手来源 | E | — | 搜索 `MOVE index {日期}`；股票、原油、黄金、美债的隐含波动率同时飙升是抽流动性的佐证 |
+| 港股隐含波动率（VHSI） | [港交所恒指波幅指数介绍页](https://www.hkex.com.hk/Products/Listed-Derivatives/Equity-Index/Hang-Seng-Index-(HSI)/HSI-Volatility-Index-Futures?sc_lang=zh-HK) | D/E | 未测 | 2011 年 2 月起计算。批量历史数据需要付费（如 Barchart），Investing.com 的数据条款禁止转载；只取当日读数，标 [E] |
+| 韩股隐含波动率（VKOSPI） | 韩国交易所 [KRX 数据](https://data.krx.co.kr/) | D | 未找到可确认的下载入口 | 搜索 `VKOSPI {日期}` |
+| A 股期权隐含波动率 | 上证 50ETF 波动率指数（iVX）已于 2018 年 2 月停发；清华五道口编制过基于沪深 300 期权的 CIMV，是否仍在更新未确认；券商期权周报会给出沪深 300、上证 50、中证 1000 股指期权的隐含波动率 | E | — | A 股没有可长期回测的公开隐含波动率序列，这一项只能看当期读数，不能做基准率 |
+| 美股上市中国资产的替代读数 | Cboe `VXFXI` | D | 可用 | 衡量的是美股市场对中国大盘股的波动预期，不等于 A 股本土期权的隐含波动率 |
+
 ## 搜索关键词
 
 每条都加上当月月份，能用中英文的都用。结果太旧时，换更深的搜索模式。
@@ -91,6 +104,7 @@
 - **政策**：`国常会 {月份} 资本市场`、`政治局会议 {月份}`、`BIS rule {month} semiconductor`、`Treasury refunding {month}`
 - **产业**：`{产品} 涨价函 {月份}`、`{产品} 交期 {月份}`、`{产品} 稼动率 {月份}`、`{公司} 月营收 {月份}`、`{product} contract price {month} TrendForce`
 - **估值**：`沪深300 市盈率 分位 {月份}`、`S&P 500 forward PE {month}`、`EPS revisions {month}`
+- **波动率**：`MOVE index {date}`、`VHSI {日期}`、`VKOSPI {date}`、`股指期权 隐含波动率 周报 {月份}`、`50ETF期权 隐含波动率 {月份}`
 
 ## 数据陷阱
 
