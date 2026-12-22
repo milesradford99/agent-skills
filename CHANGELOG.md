@@ -71,3 +71,7 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Skills may carry an optional `references/` folder; the validator checks that every `references/...` path a SKILL.md mentions exists.
 - Claude Code plugin marketplace (`milesradford-skills`) with one plugin per skill.
 - Skill validator, tests and CI.
+
+### Removed
+
+- `douyin-finance-koubo` removed. Its README entry, marketplace plugin, install commands and the `cross-asset-regime-lens` hand-off to it are gone.

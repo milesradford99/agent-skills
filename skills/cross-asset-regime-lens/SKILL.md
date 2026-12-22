@@ -175,7 +175,6 @@ A → B  [标签]  证据（带日期） | 被推翻的条件：什么观察会�
 - 货币秩序、美元、黄金的长期逻辑、中国低通胀：`miao-yanliang-macro-lens`
 - 单个公司估值、股价隐含的业绩天花板：`narrative-dcf-valuation`
 - 单只股票的买卖时点：`livermore-trading-rules`
-- 抖音口播稿：`douyin-finance-koubo`
 
 ## 常见错误
 
